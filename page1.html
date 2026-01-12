@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe and Sound - Introduction</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background-color: #0f380f;
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.3) 2px,
+                    rgba(0, 0, 0, 0.3) 4px
+                ),
+                linear-gradient(
+                    90deg,
+                    #0f380f 0%,
+                    #306230 50%,
+                    #0f380f 100%
+                );
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* CRT Screen Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Scanline animation */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 0, 0, 0.3) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 999;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(4px);
+            }
+        }
+
+        #container {
+            width: 960px;
+            height: 540px;
+            background-color: #9bbc0f;
+            border: 8px solid #0f380f;
+            box-shadow: 
+                0 0 0 4px #306230,
+                0 0 0 8px #0f380f,
+                inset 0 0 0 4px #8bac0f,
+                0 8px 0 #0f380f,
+                0 12px 0 #306230,
+                0 16px 20px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .intro-container {
+            padding: 100px 20px;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 4px solid #0f380f;
+        }
+
+        .game-header h1 {
+            font-size: 20px;
+            color: #0f380f;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0 #306230;
+        }
+
+        .game-header .subtitle {
+            font-size: 10px;
+            color: #306230;
+            text-shadow: 1px 1px 0 #8bac0f;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .story-box {
+            background-color: #8bac0f;
+            border: 4px solid #0f380f;
+            padding: 12px;
+            box-shadow: 
+                inset 0 0 0 2px #306230,
+                4px 4px 0 #0f380f;
+            grid-column: 1 / -1;
+        }
+
+        .story-box h2 {
+            font-size: 12px;
+            color: #0f380f;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 0 #8bac0f;
+        }
+
+        .story-text {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #0f380f;
+            margin-bottom: 8px;
+        }
+
+        .character-sprite {
+            text-align: center;
+            font-size: 32px;
+            margin: 8px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .info-box {
+            background-color: #306230;
+            border: 4px solid #0f380f;
+            padding: 10px;
+            box-shadow: 
+                inset 0 0 0 2px #0f380f,
+                4px 4px 0 #000000;
+        }
+
+        .info-box h3 {
+            font-size: 10px;
+            color: #9bbc0f;
+            margin-bottom: 8px;
+            text-shadow: 1px 1px 0 #0f380f;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box li {
+            font-size: 12px;
+            color: #9bbc0f;
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+            line-height: 1.4;
+        }
+
+        .info-box li::before {
+            content: '▶';
+            position: absolute;
+            left: 0;
+            color: #8bac0f;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 15px;
+            grid-column: 1 / -1;
+        }
+
+        .game-button {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 11px;
+            color: #9bbc0f;
+            background-color: #0f380f;
+            border: 4px solid #306230;
+            padding: 10px 20px;
+            cursor: pointer;
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #306230,
+                0 4px 0 #000000;
+            transition: all 0.1s;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .game-button:hover {
+            background-color: #306230;
+            color: #9bbc0f;
+            box-shadow: 
+                inset -4px -4px 0 #0f380f,
+                inset 4px 4px 0 #8bac0f,
+                0 4px 0 #000000;
+        }
+
+        .game-button:active {
+            transform: translateY(2px);
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #306230,
+                0 2px 0 #000000;
+        }
+
+        .game-button.secondary {
+            background-color: #306230;
+            color: #8bac0f;
+        }
+
+        .game-button.secondary:hover {
+            background-color: #0f380f;
+            color: #9bbc0f;
+        }
+
+        /* Mute/Unmute Button */
+        .mute-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            background-color: #0f380f;
+            border: 4px solid #306230;
+            padding: 12px 16px;
+            cursor: pointer;
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #306230,
+                0 4px 0 #000000;
+            transition: all 0.1s;
+            z-index: 10000;
+            border-radius: 0;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .mute-button:hover {
+            background-color: #306230;
+            box-shadow: 
+                inset -4px -4px 0 #0f380f,
+                inset 4px 4px 0 #8bac0f,
+                0 4px 0 #000000;
+            transform: scale(1.05);
+        }
+
+        .mute-button:active {
+            transform: translateY(2px) scale(1.05);
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #306230,
+                0 2px 0 #000000;
+        }
+
+        .mute-button.muted {
+            background-color: #8b0000;
+            border-color: #4d0000;
+        }
+
+        .mute-button.muted:hover {
+            background-color: #a00000;
+        }
+
+        @media (max-width: 1000px) {
+            #container {
+                transform: scale(0.9);
+                transform-origin: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="backgroundMusic" loop>
+        <source src="Geese - Killing My Borrowed Time (Instrumental) - Step Down (1).mp3" type="audio/mpeg">
+    </audio>
+    
+    <button id="muteButton" class="mute-button">🔊</button>
+    
+    <div id="container">
+        <div class="intro-container">
+            <div class="game-header">
+                <h1>SAFE AND SOUND</h1>
+                <p class="subtitle">CYBER SAFETY QUEST</p>
+            </div>
+
+            <div class="content-grid">
+                <div class="story-box">
+                    <h2>▼ THE STORY BEGINS</h2>
+                    <div class="character-sprite">🛡️</div>
+                    <p class="story-text">
+                        Welcome, Digital Guardian! You have been chosen to protect your school from the dangers lurking in the digital world.
+                    </p>
+                    <p class="story-text">
+                        The principal has noticed an increase in cyber threats targeting students. Phishing emails, weak passwords, and privacy breaches are becoming common problems.
+                    </p>
+                    <p class="story-text">
+                        Your mission: Create a comprehensive online safety program that will protect every student and inspire other schools to follow your example.
+                    </p>
+                </div>
+
+                <div class="info-box">
+                    <h3>YOUR OBJECTIVES:</h3>
+                    <ul>
+                        <li>Learn about cyber threats</li>
+                        <li>Make critical decisions</li>
+                        <li>Protect student data</li>
+                        <li>Build safer community</li>
+                        <li>Achieve the best ending</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h3>GAME MECHANICS:</h3>
+                    <ul>
+                        <li>Every choice matters</li>
+                        <li>Multiple story paths</li>
+                        <li>Educational facts</li>
+                        <li>Two possible endings</li>
+                        <li>Real cyber safety tips</li>
+                    </ul>
+                </div>
+
+                <div class="story-box">
+                    <p class="story-text" style="text-align: center; font-size: 12px; color: #306230;">
+                        "The internet is a powerful tool, but with great power comes great responsibility. Are you ready to become a Digital Guardian?"
+                    </p>
+                </div>
+
+                <div class="button-container">
+                    <a href="page2.html" class="game-button">▶ Begin Quest</a>
+                    <a href="index.html" class="game-button secondary">◀ Back</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Audio control for page1.html
+        const audio = document.getElementById('backgroundMusic');
+        const muteButton = document.getElementById('muteButton');
+        let isMuted = false;
+
+        // Try to play audio on page load
+        window.addEventListener('load', function() {
+            const playPromise = audio.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    console.log('Audio playing');
+                }).catch(error => {
+                    console.log('Autoplay prevented');
+                });
+            }
+        });
+
+        // Mute/Unmute button functionality
+        if (muteButton) {
+            muteButton.addEventListener('click', function() {
+                if (isMuted) {
+                    audio.muted = false;
+                    audio.play().catch(error => console.log('Error:', error));
+                    muteButton.textContent = '🔊';
+                    muteButton.classList.remove('muted');
+                    isMuted = false;
+                } else {
+                    audio.muted = true;
+                    muteButton.textContent = '🔇';
+                    muteButton.classList.add('muted');
+                    isMuted = true;
+                }
+            });
+        }
+    </script>
+</body>
+</html>

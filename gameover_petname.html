@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe and Sound - Game Over</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background-color: #0f380f;
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.3) 2px,
+                    rgba(0, 0, 0, 0.3) 4px
+                ),
+                linear-gradient(
+                    90deg,
+                    #0f380f 0%,
+                    #306230 50%,
+                    #0f380f 100%
+                );
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 0, 0, 0.3) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 999;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(4px); }
+        }
+
+        #container {
+            width: 960px;
+            height: 540px;
+            background-color: #9bbc0f;
+            border: 8px solid #0f380f;
+            box-shadow: 
+                0 0 0 4px #306230,
+                0 0 0 8px #0f380f,
+                inset 0 0 0 4px #8bac0f,
+                0 8px 0 #0f380f,
+                0 12px 0 #306230,
+                0 16px 20px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .gameover-container {
+            padding: 100px 20px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .gameover-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            animation: shake 0.5s infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #8b0000;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 #4d0000;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .danger-box {
+            background-color: #8b0000;
+            border: 4px solid #4d0000;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 
+                inset 0 0 0 2px #a00000,
+                4px 4px 0 #000000;
+        }
+
+        .danger-box p {
+            font-size: 9px;
+            color: #ffcccc;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .consequence-box {
+            background-color: #306230;
+            border: 4px solid #0f380f;
+            padding: 15px;
+            margin: 20px 0;
+            box-shadow: 
+                inset 0 0 0 2px #0f380f,
+                4px 4px 0 #000000;
+        }
+
+        .consequence-box h2 {
+            font-size: 12px;
+            color: #ff6666;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 0 #0f380f;
+        }
+
+        .consequence-item {
+            font-size: 8px;
+            color: #9bbc0f;
+            margin: 8px 0;
+            padding: 5px;
+            background-color: #0f380f;
+            border: 2px solid #8b0000;
+        }
+
+        .lesson-box {
+            background-color: #8bac0f;
+            border: 4px solid #0f380f;
+            padding: 15px;
+            margin: 20px 0;
+            box-shadow: 
+                inset 0 0 0 2px #306230,
+                4px 4px 0 #0f380f;
+        }
+
+        .lesson-box h3 {
+            font-size: 10px;
+            color: #0f380f;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 0 #8bac0f;
+        }
+
+        .lesson-box p {
+            font-size: 8px;
+            color: #0f380f;
+            line-height: 1.6;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .game-button {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 11px;
+            color: #9bbc0f;
+            background-color: #0f380f;
+            border: 4px solid #306230;
+            padding: 12px 24px;
+            cursor: pointer;
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #306230,
+                0 4px 0 #000000;
+            transition: all 0.1s;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .game-button:hover {
+            background-color: #306230;
+            color: #9bbc0f;
+            box-shadow: 
+                inset -4px -4px 0 #0f380f,
+                inset 4px 4px 0 #8bac0f,
+                0 4px 0 #000000;
+        }
+
+        .game-button:active {
+            transform: translateY(2px);
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #306230,
+                0 2px 0 #000000;
+        }
+
+        .mute-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            background-color: #0f380f;
+            border: 4px solid #306230;
+            padding: 12px 16px;
+            cursor: pointer;
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #306230,
+                0 4px 0 #000000;
+            transition: all 0.1s;
+            z-index: 10000;
+            border-radius: 0;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .mute-button:hover {
+            background-color: #306230;
+            box-shadow: 
+                inset -4px -4px 0 #0f380f,
+                inset 4px 4px 0 #8bac0f,
+                0 4px 0 #000000;
+            transform: scale(1.05);
+        }
+
+        .mute-button:active {
+            transform: translateY(2px) scale(1.05);
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #306230,
+                0 2px 0 #000000;
+        }
+
+        .mute-button.muted {
+            background-color: #8b0000;
+            border-color: #4d0000;
+        }
+
+        .mute-button.muted:hover {
+            background-color: #a00000;
+        }
+    </style>
+</head>
+<body>
+    <audio id="backgroundMusic" loop>
+        <source src="Geese - Killing My Borrowed Time (Instrumental) - Step Down (1).mp3" type="audio/mpeg">
+    </audio>
+    
+    <button id="muteButton" class="mute-button">🔊</button>
+    
+    <div id="container">
+        <div class="gameover-container">
+            <div class="gameover-icon">💀</div>
+            <h1>GAME OVER!</h1>
+            
+            <div class="danger-box">
+                <p>❌ PREDICTABLE PASSWORD COMPROMISED</p>
+                <p>Using "Whiskers" (the pet's name) as a password was easily guessed by hackers who looked at the student's social media!</p>
+            </div>
+
+            <div class="consequence-box">
+                <h2>▼ CONSEQUENCES:</h2>
+                <div class="consequence-item">🔓 Account easily guessed</div>
+                <div class="consequence-item">📧 Personal photos accessed</div>
+                <div class="consequence-item">💳 Linked payment methods compromised</div>
+                <div class="consequence-item">👥 Family accounts at risk</div>
+                <div class="consequence-item">🎓 School email hacked</div>
+            </div>
+
+            <div class="lesson-box">
+                <h3>💡 WHAT YOU SHOULD HAVE DONE:</h3>
+                <p>• Avoid using personal information in passwords</p>
+                <p>• Don't use pet names, birthdays, or family names</p>
+                <p>• Never share password hints on social media</p>
+                <p>• Create random combinations that are hard to guess</p>
+                <p>• Use password generators for truly random passwords</p>
+                <p>• Change passwords if you suspect they've been compromised</p>
+            </div>
+
+            <div class="danger-box">
+                <p><strong>REMEMBER:</strong> Hackers use social engineering - they research your online presence to guess passwords. What seems personal to you is public information to them!</p>
+            </div>
+
+            <div class="button-container">
+                <a href="page4.html" class="game-button">🔄 Try Again</a>
+                <a href="index.html" class="game-button">🏠 Main Menu</a>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const audio = document.getElementById('backgroundMusic');
+        const muteButton = document.getElementById('muteButton');
+        let isMuted = false;
+
+        window.addEventListener('load', function() {
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    console.log('Audio playing');
+                }).catch(error => {
+                    console.log('Autoplay prevented');
+                });
+            }
+        });
+
+        if (muteButton) {
+            muteButton.addEventListener('click', function() {
+                if (isMuted) {
+                    audio.muted = false;
+                    audio.play().catch(error => console.log('Error:', error));
+                    muteButton.textContent = '🔊';
+                    muteButton.classList.remove('muted');
+                    isMuted = false;
+                } else {
+                    audio.muted = true;
+                    muteButton.textContent = '🔇';
+                    muteButton.classList.add('muted');
+                    isMuted = true;
+                }
+            });
+        }
+    </script>
+</body>
+</html>

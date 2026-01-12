@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe and Sound - Chapter 3: Social Media Privacy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            background-color: #0f380f;
+            background-image: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.3) 2px,
+                    rgba(0, 0, 0, 0.3) 4px
+                ),
+                linear-gradient(
+                    90deg,
+                    #0f380f 0%,
+                    #306230 50%,
+                    #0f380f 100%
+                );
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* CRT Screen Effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        /* Scanline animation */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 0, 0, 0.3) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 999;
+            animation: scanline 8s linear infinite;
+        }
+
+        @keyframes scanline {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(4px);
+            }
+        }
+
+        #container {
+            width: 960px;
+            height: 540px;
+            background-color: #9bbc0f;
+            border: 8px solid #0f380f;
+            box-shadow: 
+                0 0 0 4px #306230,
+                0 0 0 8px #0f380f,
+                inset 0 0 0 4px #8bac0f,
+                0 8px 0 #0f380f,
+                0 12px 0 #306230,
+                0 16px 20px rgba(0, 0, 0, 0.6);
+            position: relative;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .game-container {
+            padding: 100px 20px;
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-header {
+            text-align: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 4px solid #0f380f;
+        }
+
+        .game-header h1 {
+            font-size: 16px;
+            color: #0f380f;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 0 #306230;
+        }
+
+        .game-header .chapter {
+            font-size: 8px;
+            color: #306230;
+            text-shadow: 1px 1px 0 #8bac0f;
+        }
+
+        .story-section {
+            background-color: #8bac0f;
+            border: 4px solid #0f380f;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 
+                inset 0 0 0 2px #306230,
+                4px 4px 0 #0f380f;
+        }
+
+        .story-section h2 {
+            font-size: 10px;
+            color: #0f380f;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 0 #8bac0f;
+        }
+
+        .story-text {
+            font-size: 8px;
+            line-height: 1.6;
+            color: #0f380f;
+            margin-bottom: 10px;
+        }
+
+        .social-box {
+            background-color: #306230;
+            border: 4px solid #0f380f;
+            padding: 12px;
+            margin: 10px 0;
+            box-shadow: 
+                inset 0 0 0 2px #0f380f,
+                4px 4px 0 #000000;
+        }
+
+        .social-post {
+            font-size: 7px;
+            color: #9bbc0f;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .social-meta {
+            font-size: 6px;
+            color: #8bac0f;
+            text-align: right;
+        }
+
+        .warning-box {
+            background-color: #8b0000;
+            border: 4px solid #4d0000;
+            padding: 10px;
+            margin: 10px 0;
+            box-shadow: 
+                inset 0 0 0 2px #4d0000,
+                4px 4px 0 #000000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        .warning-box p {
+            font-size: 7px;
+            color: #ffcccc;
+            line-height: 1.5;
+        }
+
+        .choices-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .choice-button {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 9px;
+            color: #9bbc0f;
+            background-color: #0f380f;
+            border: 4px solid #306230;
+            padding: 12px;
+            cursor: pointer;
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #306230,
+                0 4px 0 #000000;
+            transition: all 0.1s;
+            text-transform: uppercase;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        .choice-button:hover {
+            background-color: #306230;
+            color: #9bbc0f;
+            box-shadow: 
+                inset -4px -4px 0 #0f380f,
+                inset 4px 4px 0 #8bac0f,
+                0 4px 0 #000000;
+        }
+
+        .choice-button:active {
+            transform: translateY(2px);
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #306230,
+                0 2px 0 #000000;
+        }
+
+        .choice-button.danger {
+            border-color: #8b0000;
+        }
+
+        .choice-button.safe {
+            border-color: #006400;
+        }
+
+        .character-sprite {
+            text-align: center;
+            font-size: 32px;
+            margin: 10px 0;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .info-tip {
+            background-color: #306230;
+            border: 4px solid #0f380f;
+            padding: 10px;
+            margin-top: 10px;
+            box-shadow: 
+                inset 0 0 0 2px #0f380f,
+                4px 4px 0 #000000;
+        }
+
+        .info-tip h3 {
+            font-size: 8px;
+            color: #9bbc0f;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 0 #0f380f;
+        }
+
+        .info-tip p {
+            font-size: 7px;
+            color: #9bbc0f;
+            line-height: 1.5;
+        }
+
+        /* Mute/Unmute Button */
+        .mute-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            font-size: 24px;
+            background-color: #0f380f;
+            border: 4px solid #306230;
+            padding: 12px 16px;
+            cursor: pointer;
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #306230,
+                0 4px 0 #000000;
+            transition: all 0.1s;
+            z-index: 10000;
+            border-radius: 0;
+            font-family: 'Press Start 2P', cursive;
+        }
+
+        .mute-button:hover {
+            background-color: #306230;
+            box-shadow: 
+                inset -4px -4px 0 #0f380f,
+                inset 4px 4px 0 #8bac0f,
+                0 4px 0 #000000;
+            transform: scale(1.05);
+        }
+
+        .mute-button:active {
+            transform: translateY(2px) scale(1.05);
+            box-shadow: 
+                inset -4px -4px 0 #000000,
+                inset 4px 4px 0 #306230,
+                0 2px 0 #000000;
+        }
+
+        .mute-button.muted {
+            background-color: #8b0000;
+            border-color: #4d0000;
+        }
+
+        .mute-button.muted:hover {
+            background-color: #a00000;
+        }
+
+        @media (max-width: 1000px) {
+            #container {
+                transform: scale(0.9);
+                transform-origin: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="backgroundMusic" loop>
+        <source src="Geese - Killing My Borrowed Time (Instrumental) - Step Down (1).mp3" type="audio/mpeg">
+    </audio>
+    
+    <button id="muteButton" class="mute-button">🔊</button>
+    
+    <div id="container">
+        <div class="game-container">
+            <div class="game-header">
+                <h1>SAFE AND SOUND</h1>
+                <p class="chapter">CHAPTER 3: SOCIAL MEDIA PRIVACY</p>
+            </div>
+
+            <div class="story-section">
+                <h2>▼ ONLINE SHARING DANGERS</h2>
+                <div class="character-sprite">📱</div>
+                <p class="story-text">
+                    During lunch, you notice a student excitedly showing their phone to friends. They've been posting lots of personal information online and sharing their location.
+                </p>
+                <p class="story-text">
+                    One of their recent posts reads...
+                </p>
+            </div>
+
+            <div class="social-box">
+                <div class="social-post">
+                    "Just got home from school! At 123 Main Street, having pizza with my cat Whiskers. Check out my new sneakers! #Blessed #SchoolLife"
+                </div>
+                <div class="social-meta">
+                    📍 Location: Home Address • 👁️ Public Post
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <p>⚠️ PRIVACY RISK DETECTED ⚠️</p>
+            </div>
+
+            <div class="story-section">
+                <p class="story-text">
+                    The student is getting lots of likes, but you're concerned about their safety. What do you advise them to do?
+                </p>
+            </div>
+
+            <div class="choices-container">
+                <button class="choice-button danger" onclick="badChoice()">
+                    Share everything publicly - more likes = more friends!
+                </button>
+                <button class="choice-button safe" onclick="goodChoice()">
+                    Adjust privacy settings and limit personal sharing
+                </button>
+                <button class="choice-button" onclick="neutralChoice1()">
+                    Accept all friend requests to grow your network
+                </button>
+                <button class="choice-button" onclick="neutralChoice2()">
+                    Post real-time location updates for friends to find you
+                </button>
+            </div>
+
+            <div class="info-tip">
+                <h3>💡 DIGITAL GUARDIAN TIP:</h3>
+                <p>
+                    Think before you post! Never share your home address, school location, or personal details publicly. Use privacy settings to control who sees your content!
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Audio control
+        const audio = document.getElementById('backgroundMusic');
+        const muteButton = document.getElementById('muteButton');
+        let isMuted = false;
+
+        // Try to play audio on page load
+        window.addEventListener('load', function() {
+            const playPromise = audio.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.then(() => {
+                    console.log('Audio playing');
+                }).catch(error => {
+                    console.log('Autoplay prevented');
+                });
+            }
+        });
+
+        // Mute/Unmute button functionality
+        if (muteButton) {
+            muteButton.addEventListener('click', function() {
+                if (isMuted) {
+                    audio.muted = false;
+                    audio.play().catch(error => console.log('Error:', error));
+                    muteButton.textContent = '🔊';
+                    muteButton.classList.remove('muted');
+                    isMuted = false;
+                } else {
+                    audio.muted = true;
+                    muteButton.textContent = '🔇';
+                    muteButton.classList.add('muted');
+                    isMuted = true;
+                }
+            });
+        }
+
+        // Choice handlers
+        function badChoice() {
+            window.location.href = 'gameover_public.html';
+        }
+
+        function goodChoice() {
+            window.location.href = 'page3.html';
+        }
+
+        function neutralChoice1() {
+            window.location.href = 'gameover_friends.html';
+        }
+
+        function neutralChoice2() {
+            window.location.href = 'gameover_location.html';
+        }
+    </script>
+</body>
+</html>

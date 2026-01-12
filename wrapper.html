@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe and Sound - Cyber Safety Game</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            background-color: #0f380f;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #gameFrame {
+            width: 960px;
+            height: 540px;
+            border: none;
+            display: block;
+            overflow: hidden;
+        }
+
+        /* Optional: Add a loading message */
+        .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #9bbc0f;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 20px;
+            z-index: -1;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="loading">Loading Game...</div>
+    <iframe id="gameFrame" src="index.html" allow="autoplay" allowfullscreen scrolling="no"></iframe>
+    
+    <script>
+        // Hide loading message once iframe loads
+        document.getElementById('gameFrame').addEventListener('load', function() {
+            document.querySelector('.loading').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
